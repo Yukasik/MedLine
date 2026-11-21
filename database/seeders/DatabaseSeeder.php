@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Status;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -17,9 +18,23 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // User::factory()->create([
+        //     'name' => 'Test User',
+        //     'email' => 'test@example.com',
+        // ]);
+
+        foreach (Status::TITLES as $title) {
+            Status::firstOrCreate(['title' => $title]);
+        }
+
+        User::firstOrNew(['login' => 'administrator'])->forceFill([
+            'lastname' => 'Администратор',
+            'firstname' => 'MedLine',
+            'tel' => '+70000000000',
+            'email' => 'admin@medline.local',
+            'password' => 'administrator',
+            'role' => 'admin',
+            'email_verified_at' => now(),
+        ])->save();
     }
 }
