@@ -5,6 +5,7 @@ namespace App\Models;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -28,7 +29,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['lastname', 'firstname', 'middlename','tel', 'login', 'email', 'password'])]
+#[Fillable(['lastname', 'firstname', 'middlename', 'tel', 'login', 'email', 'password'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable implements PasskeyUser
 {
@@ -53,7 +54,7 @@ class User extends Authenticatable implements PasskeyUser
      */
     public function initials(): string
     {
-        return Str::upper(Str::substr($this->lastname, 0, 1).Str::substr($this->firstname, 0, 1));
+        return Str::upper(Str::substr($this->lastname, 0, 1) . Str::substr($this->firstname, 0, 1));
     }
 
     public function fullName(): string
@@ -69,5 +70,12 @@ class User extends Authenticatable implements PasskeyUser
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
+    }
+
+    protected function name(): Attribute
+    {
+        return Attribute::make(
+            get: fn() => trim("{$this->lastname} {$this->firstname} {$this->middlename}"),
+        );
     }
 }
