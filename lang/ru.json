@@ -79,5 +79,11 @@
     "Log in": "Войти",
     "Don't have an account?": "Нет учётной записи?",
     "Sign up": "Зарегистрироваться",
-    "Already have an account?": "Уже есть учётная запись?"
+    "Already have an account?": "Уже есть учётная запись?",
+    "Showing :first to :last of :total results": "Показаны записи с :first по :last из :total",
+    "Go to page :page": "Перейти на страницу :page",
+    "pagination.previous": "Назад",
+    "pagination.next": "Далее",
+    "Previous": "Назад",
+    "Next": "Далее"
 }

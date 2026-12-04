@@ -34,4 +34,13 @@ default => 'zinc',
         <dt class="text-zinc-500">Способ оплаты</dt>
         <dd>{{ $order->payment }}</dd>
     </dl>
+
+    @if ($order->status->title === 'новая')
+    <flux:button
+        wire:click="cancel({{ $order->id }})"
+        wire:confirm="Вы действительно хотите отменить запись?"
+        class="mt-2">
+        Отменить
+    </flux:button>
+    @endif
 </article>

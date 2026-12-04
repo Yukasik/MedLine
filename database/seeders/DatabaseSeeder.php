@@ -29,5 +29,7 @@ class DatabaseSeeder extends Seeder
             'role' => 'admin',
             'email_verified_at' => now(),
         ])->save();
+
+        $this->call(DoctorSeeder::class);
     }
 }

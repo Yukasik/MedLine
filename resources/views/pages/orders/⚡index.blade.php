@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Order;
+use App\Models\Status;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
@@ -10,6 +12,23 @@ new #[Title('Мои записи')] class extends Component
         return [
             'orders' => auth()->user()->orders()->with('status')->latest()->get(),
         ];
+    }
+
+    public function cancel(int $orderId): void
+    {
+        $order = Order::findOrFail($orderId);
+
+        if ($order->user_id !== auth()->id()) {
+            abort(403);
+        }
+
+        if ($order->status->title !== Status::NEW) {
+            abort(403);
+        }
+
+        $order->update([
+            'status_id' => Status::where('title', 'отменена')->value('id'),
+        ]);
     }
 };
 ?>
